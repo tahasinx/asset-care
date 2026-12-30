@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <!-- Few log lines and short argument arrays: the allocation rules would only add noise here. -->
+    <NoWarn>$(NoWarn);CA1848;CA1873;CA1861;CA1716;CA1711</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../AssetCare.Domain/AssetCare.Domain.csproj" />
+    <InternalsVisibleTo Include="AssetCare.Api.Tests" />
+    <InternalsVisibleTo Include="AssetCare.Postgres" />
+    <InternalsVisibleTo Include="AssetCare.Postgres.Tests" />
+  </ItemGroup>
+</Project>

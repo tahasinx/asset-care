@@ -1,0 +1,8 @@
+**/bin
+**/obj
+**/node_modules
+.git
+docs
+src/AssetCare.Api/wwwroot
+web/test-results
+web/playwright-report

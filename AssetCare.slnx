@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AssetCare.Domain/AssetCare.Domain.csproj" />
+    <Project Path="src/AssetCare.Api/AssetCare.Api.csproj" />
+    <Project Path="src/AssetCare.Postgres/AssetCare.Postgres.csproj" />
+    <Project Path="src/AssetCare.Host/AssetCare.Host.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AssetCare.Domain.Tests/AssetCare.Domain.Tests.csproj" />
+    <Project Path="tests/AssetCare.Api.Tests/AssetCare.Api.Tests.csproj" />
+    <Project Path="tests/AssetCare.Postgres.Tests/AssetCare.Postgres.Tests.csproj" />
+  </Folder>
+</Solution>
