@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.DataProtection;
 // Asset Care on PostgreSQL. ConnectionStrings__Owner creates and updates the tables when the app starts.
 // ConnectionStrings__Care is the limited account the app works with. Demo__On=true fills in the invented companies.
 var app = await CareApp.Build(args,
-    (config, demo) => PostgresSessions.Open(Setting(config, "Owner"), Setting(config, "Care"), fresh: demo),
+    async (config, demo) => await PostgresSessions.Open(Setting(config, "Owner"), Setting(config, "Care"), fresh: demo),
     builder =>
     {
         // Without a lasting key, every restart would sign everybody out.
