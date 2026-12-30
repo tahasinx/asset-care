@@ -3,7 +3,7 @@ using AssetCare.Domain;
 
 namespace AssetCare.Api.Services;
 
-public sealed record FaultView(Guid Id, Guid AssetId, string AssetCode, string AssetName, string Text, string Reporter, string Contact, bool StopsMachine, DateTimeOffset At, FaultStatus Status, string Answer, int? Work, Guid? WorkId, IReadOnlyList<FileView> Photos);
+public sealed record FaultView(Guid Id, Guid AssetId, string AssetCode, string AssetName, string Text, string Reporter, string Contact, bool StopsMachine, DateTimeOffset At, FaultStatus Status, string Answer, int? Work, Guid? WorkId, bool Repaired, IReadOnlyList<FileView> Photos);
 public sealed record AcceptInput(string Title, Priority Priority, Guid? AssigneeId, DateOnly? DueOn);
 public sealed record DeclineInput(string Answer);
 public sealed record PublicAsset(string Code, string Name, string Company, bool Down);
@@ -39,10 +39,10 @@ public static class Faults
         var assetIds = faults.Select(f => f.AssetId).Distinct().ToList();
         var assets = (await c.Db.List(c.Db.Query<Asset>().Where(a => assetIds.Contains(a.Id)))).ToDictionary(a => a.Id);
         var workIds = faults.Where(f => f.WorkOrderId != null).Select(f => f.WorkOrderId!.Value).ToList();
-        var work = (await c.Db.List(c.Db.Query<WorkOrder>().Where(w => workIds.Contains(w.Id)))).ToDictionary(w => w.Id, w => w.Number);
+        var work = (await c.Db.List(c.Db.Query<WorkOrder>().Where(w => workIds.Contains(w.Id)))).ToDictionary(w => w.Id);
         var photos = (await c.Db.List(c.Db.Query<StoredFile>().Where(f => f.FaultId != null && ids.Contains(f.FaultId.Value)))).ToLookup(f => f.FaultId!.Value, f => new FileView(f.Id, f.Name, f.Type, f.Size, f.At, f.By));
         return [.. faults.OrderBy(f => f.Status != FaultStatus.New).ThenByDescending(f => f.At).Select(f => new FaultView(f.Id, f.AssetId, assets[f.AssetId].Code, assets[f.AssetId].Name, f.Text, f.Reporter, f.Contact, f.StopsMachine, f.At, f.Status, f.Answer,
-            f.WorkOrderId is { } w ? work.GetValueOrDefault(w) : null, f.WorkOrderId, [.. photos[f.Id]]))];
+            f.WorkOrderId is { } w ? work[w].Number : null, f.WorkOrderId, f.WorkOrderId is { } id && work[id].Status == WorkStatus.Done, [.. photos[f.Id]]))];
     }
 
     public static async Task<Guid> Accept(Ctx c, Guid id, AcceptInput input)
