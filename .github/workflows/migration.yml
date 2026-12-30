@@ -10,5 +10,6 @@ jobs:
       - run: |
           mv src/AssetCare.Postgres/Migrations/20261231120000_Separation.cs /tmp
           dotnet tool install -g dotnet-ef --version '10.*'
-          ~/.dotnet/tools/dotnet-ef migrations add First -p src/AssetCare.Postgres -s src/AssetCare.Postgres -o Migrations
+          dotnet build src/AssetCare.Postgres
+          ~/.dotnet/tools/dotnet-ef migrations add First --no-build -p src/AssetCare.Postgres -s src/AssetCare.Postgres -o Migrations
           for f in src/AssetCare.Postgres/Migrations/*; do echo "@@FILE $(basename $f)"; base64 $f; echo "@@END"; done
